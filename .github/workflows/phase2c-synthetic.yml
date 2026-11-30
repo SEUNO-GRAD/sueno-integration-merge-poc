@@ -1,0 +1,18 @@
+name: Phase 2C synthetic
+on:
+  push:
+    branches: [poc/phase2c/ci]
+  pull_request:
+    branches: [poc/phase2c/merge-base]
+  merge_group:
+    types: [checks_requested]
+
+permissions: {}
+
+jobs:
+  synthetic-check:
+    if: github.event_name != 'merge_group' || github.event.merge_group.base_ref == 'refs/heads/poc/phase2c/merge-base'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: echo "SUENO Phase 2C synthetic check"
